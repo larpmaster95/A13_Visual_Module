@@ -21,12 +21,12 @@ jobs:
         run: |
           bash -n module/customize.sh
           python3 tools/test_package.py
-      - name: Build hook and clock widget APK
+      - name: Build hook, widget and AOD APK
         run: gradle --no-daemon :app:assembleDebug
       - name: Package single Magisk module
-        run: python3 tools/package.py app/build/outputs/apk/debug/app-debug.apk dist/A13_Visual_Extras_v03.zip
+        run: python3 tools/package.py app/build/outputs/apk/debug/app-debug.apk dist/A13_Visual_Extras_v05.zip
       - uses: actions/upload-artifact@v4
         with:
           name: A13-Visual-Extras-Magisk
-          path: dist/A13_Visual_Extras_v03.zip
+          path: dist/A13_Visual_Extras_v05.zip
           if-no-files-found: error
