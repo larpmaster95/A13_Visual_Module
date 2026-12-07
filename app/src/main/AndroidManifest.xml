@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
   <application android:label="A13 Visual Extras" android:allowBackup="false" android:supportsRtl="true" android:hasCode="true">
     <meta-data android:name="xposedmodule" android:value="true" />
     <meta-data android:name="xposeddescription" android:value="Newer One UI-inspired visual extras for the A13 DXG1 Android 14 port" />
@@ -11,6 +13,11 @@
     <service android:name="dev.a13.pill.AodDreamService" android:exported="true" android:label="A13 AOD Clock" android:permission="android.permission.BIND_DREAM_SERVICE">
       <intent-filter><action android:name="android.service.dreams.DreamService" /></intent-filter>
     </service>
+    <activity android:name="dev.a13.pill.HomeActivity" android:exported="true" android:label="A13 Home" android:theme="@android:style/Theme.Material.NoActionBar" android:launchMode="singleTask">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <activity android:name="dev.a13.pill.PanelActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar"/>
     <receiver android:name="dev.a13.pill.ClockWidget" android:exported="false" android:label="Visual Extras Clock">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/clock_widget" />

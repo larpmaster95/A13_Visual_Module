@@ -39,7 +39,7 @@ public final class AodSettingsActivity extends Activity {
         layout.addView(title);
 
         TextView info = new TextView(this);
-        info.setText("LCD mode: the screen stays on and uses battery. This AOD mirrors the same time format used by the lock screen, removes the on-screen exit hint, and adds One UI 7/8/9-inspired layouts. Manual sessions are timed; use Power, swipe system bars, or tap to leave. Charging mode uses Android Screen saver if your ROM exposes it.");
+        info.setText("LCD mode: the screen stays on and uses battery. This AOD follows the system time format. Choose the clock layout, weight, size and color to match your lock screen. Manual sessions are timed; use Power, swipe system bars, or tap to leave. Charging mode uses Android Screen saver if your ROM exposes it.");
         info.setTextSize(16);
         info.setTextColor(0xffc3cbd8);
         info.setPadding(0, pad, 0, pad);
@@ -67,6 +67,12 @@ public final class AodSettingsActivity extends Activity {
         spinner.setSelection(saved == AodClockView.STYLE_ONE_UI_8 ? 1 : saved == AodClockView.STYLE_ONE_UI_9 ? 2 : 0);
         layout.addView(spinner);
 
+        addChoice(layout,prefs,"Clock layout (match your lock screen)","clock_layout",new String[]{"Single line","Stacked hours and minutes"},new int[]{0,1},0);
+        addChoice(layout,prefs,"Clock weight","clock_weight",new String[]{"Light","Regular","Medium","Bold"},new int[]{300,400,500,700},500);
+        addChoice(layout,prefs,"Clock size","clock_size",new String[]{"Small","Medium","Large","Extra large"},new int[]{56,68,80,94},80);
+        addChoice(layout,prefs,"Clock position","clock_position",new String[]{"Upper","Middle","Lower"},new int[]{25,32,42},32);
+        addChoice(layout,prefs,"Clock color","clock_color",new String[]{"White","Blue","Lavender","Warm"},new int[]{0xffe8edf6,0xffb4d4ff,0xffd1c5fa,0xffffd7b5},0xffe8edf6);
+        Switch media=new Switch(this);media.setText("Show media Now Bar");media.setTextColor(Color.WHITE);media.setChecked(prefs.getBoolean("media_bar",true));media.setOnCheckedChangeListener((v,on)->prefs.edit().putBoolean("media_bar",on).apply());layout.addView(media);
         View divider = new View(this);
         divider.setBackgroundColor(0x22ffffff);
         divider.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Math.round(getResources().getDisplayMetrics().density)));
@@ -103,5 +109,9 @@ public final class AodSettingsActivity extends Activity {
         layout.addView(dream);
 
         setContentView(scroll);
+    }
+    private void addChoice(LinearLayout layout, SharedPreferences prefs,String label,String key,String[] names,int[] values,int def){
+        TextView heading=new TextView(this);heading.setText(label);heading.setTextColor(Color.WHITE);heading.setPadding(0,16,0,4);layout.addView(heading);
+        Spinner s=new Spinner(this);ArrayAdapter<String> a=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,names);a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);s.setAdapter(a);int stored=prefs.getInt(key,def),idx=0;for(int j=0;j<values.length;j++)if(values[j]==stored)idx=j;s.setSelection(idx);s.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(android.widget.AdapterView<?> p){}public void onItemSelected(android.widget.AdapterView<?> p,View v,int position,long id){prefs.edit().putInt(key,values[position]).apply();}});layout.addView(s);
     }
 }

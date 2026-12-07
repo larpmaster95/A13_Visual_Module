@@ -1,5 +1,5 @@
 #!/system/bin/sh
-ui_print 'A13 Visual Extras 0.5 - experimental'
+ui_print 'A13 Visual Extras 0.9 - experimental'
 [ "$BOOTMODE" = true ] || abort 'Install from the Magisk app on the running ROM.'
 [ "$(getprop ro.build.version.sdk)" = 34 ] || abort 'Android 14 required.'
 [ "$(getprop ro.product.vendor.model)" = SM-A136B ] || [ "$(getprop ro.product.model)" = SM-A136B ] || abort 'SM-A136B required.'
@@ -7,7 +7,7 @@ case "$(getprop ro.build.fingerprint)" in samsung/a14xmeea/a13x:14/*A146PXXS8DXG
 [ ! -d /data/adb/modules/a13_oneui61_full_aod ] || [ -f /data/adb/modules/a13_oneui61_full_aod/remove ] || abort 'Remove the older AOD module and reboot before installing.'
 [ -s "$MODPATH/system/app/A13VisualExtras/A13VisualExtras.apk" ] || abort 'Missing compiled APK. Use the GitHub Actions output ZIP, not the source ZIP.'
 [ -r "$MODPATH/visual.conf" ] || abort 'Missing visual.conf'
-awk -F= '/^[[:space:]]*#/ || /^[[:space:]]*$/ {next} !/^(battery|large_pill|rounded_cards|thick_brightness|aod|now_bar|quick_panel)=[01]$/ {bad=1} {if(seen[$1]++)bad=1} END {exit bad?1:0}' "$MODPATH/visual.conf" || abort 'Invalid visual.conf'
+awk -F= '/^[[:space:]]*#/ || /^[[:space:]]*$/ {next} !/^(battery|large_pill|rounded_cards|thick_brightness|aod|now_bar|quick_panel|native_layout)=[01]$/ {bad=1} {if(seen[$1]++)bad=1} END {exit bad?1:0}' "$MODPATH/visual.conf" || abort 'Invalid visual.conf'
 mkdir -p "$MODPATH/system/etc" || abort 'Cannot stage config.'
 cp "$MODPATH/visual.conf" "$MODPATH/system/etc/a13_visual_extras.conf" || abort 'Cannot copy config.'
 if grep -q '^aod=1$' "$MODPATH/visual.conf"; then

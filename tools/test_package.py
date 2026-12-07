@@ -16,7 +16,7 @@ class Checks(unittest.TestCase):
         for line in (root/'module/visual.conf').read_text().splitlines():
             if line.strip() and not line.startswith('#'):
                 key,value=line.split('='); self.assertNotIn(key,cfg); cfg[key]=value
-        self.assertEqual(set(cfg),{'battery','large_pill','rounded_cards','thick_brightness','aod','now_bar','quick_panel'})
+        self.assertEqual(set(cfg),{'battery','large_pill','rounded_cards','thick_brightness','aod','now_bar','quick_panel','native_layout'})
         self.assertTrue(all(v in ('0','1') for v in cfg.values()))
         self.assertEqual(cfg['now_bar'],'1'); self.assertEqual(cfg['quick_panel'],'1')
         installer=(root/'module/customize.sh').read_text()
@@ -37,4 +37,26 @@ class Checks(unittest.TestCase):
             subprocess.run([sys.executable,str(root/'tools/package.py'),str(apk),str(out)],check=True,capture_output=True)
             with zipfile.ZipFile(out) as z:
                 self.assertIsNone(z.testzip());self.assertIn('system/app/A13VisualExtras/A13VisualExtras.apk',z.namelist());self.assertIn('now_bar=1',z.read('visual.conf').decode())
+    def test_version(self):
+        self.assertIn('versionCode=9',(root/'module/module.prop').read_text())
+        self.assertIn('versionCode 9',(root/'app/build.gradle').read_text())
+        self.assertIn('A13_Visual_Extras_v09.zip',(root/'.github/workflows/build.yml').read_text())
+    def test_home_is_optional(self):
+        manifest=ET.parse(root/'app/src/main/AndroidManifest.xml').getroot()
+        ns='{http://schemas.android.com/apk/res/android}'
+        home=next(a for a in manifest.findall('application/activity') if a.attrib[ns+'name'].endswith('.HomeActivity'))
+        self.assertTrue(any(c.attrib[ns+'name']=='android.intent.category.HOME' for c in home.findall('intent-filter/category')))
+        self.assertIn('queryIntentActivities',(root/'app/src/main/java/dev/a13/pill/HomeActivity.java').read_text())
+    def test_aod_display(self):
+        aod=(root/'app/src/main/java/dev/a13/pill/AodClockView.java').read_text()
+        self.assertNotIn('Tap to exit',aod);self.assertNotIn('getActiveSessions',aod)
+        self.assertIn('isMusicActive()',aod);self.assertIn('clock_layout',aod)
+    def test_native_layout(self):
+        base=root/'app/src/main/java/dev/a13/pill'
+        src=(base/'NativePanelLayout.java').read_text()
+        self.assertIn('NativePanelLayout.install(cl)',(base/'QuickPanelHook.java').read_text())
+        for name in ('mExpandedBarItems','mBarRootView','TopLargeTileBar','PagedTileLayoutBar','BrightnessBar','QSMediaPlayerBar','bringChildToFront','setStreamVolume','restore(panel,s)'):
+            self.assertIn(name,src)
+        self.assertIn('!unlocked(panel)',src)
+        self.assertIn('native_layout=1',(root/'module/visual.conf').read_text())
 if __name__=='__main__':unittest.main()
