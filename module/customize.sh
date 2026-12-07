@@ -1,5 +1,5 @@
 #!/system/bin/sh
-ui_print 'A13 Visual Extras 0.2 - experimental'
+ui_print 'A13 Visual Extras 0.5 - experimental'
 [ "$BOOTMODE" = true ] || abort 'Install from the Magisk app on the running ROM.'
 [ "$(getprop ro.build.version.sdk)" = 34 ] || abort 'Android 14 required.'
 [ "$(getprop ro.product.vendor.model)" = SM-A136B ] || [ "$(getprop ro.product.model)" = SM-A136B ] || abort 'SM-A136B required.'
@@ -30,4 +30,5 @@ set_perm "$MODPATH/system/etc/a13_visual_extras.conf" 0 0 0644
 set_perm "$MODPATH/system/app/A13VisualExtras/A13VisualExtras.apk" 0 0 0644
 ui_print 'Reboot, then enable A13 Visual Extras for System UI only in your compatible LSPosed manager.'
 ui_print 'Do not combine with the previous battery hook.'
+ui_print 'Open A13 AOD from the launcher after reboot.'
 ui_print 'LCD AOD may consume substantial power; never force panel/backlight modes.'

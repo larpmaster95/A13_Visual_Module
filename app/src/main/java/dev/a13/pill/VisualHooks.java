@@ -7,6 +7,7 @@ import de.robv.android.xposed.*;
 
 /** Optional, guarded rendering changes: do not modify input handling, levels or warnings. */
 final class VisualHooks {
+    private static boolean brightnessLogged=false;
     static void install(ClassLoader cl) {
         if(Options.flag("rounded_cards",false)) try {
             Class<?> c=XposedHelpers.findClass("com.android.systemui.statusbar.notification.row.NotificationBackgroundView",cl);
@@ -39,19 +40,20 @@ final class VisualHooks {
                     // Only resize existing drawable layers with explicit heights. Keep all colors and states.
                     Drawable d=s.getProgressDrawable();if(!(d instanceof LayerDrawable))return;
                     LayerDrawable l=(LayerDrawable)d.mutate();
-                    int target=Math.round(24*s.getResources().getDisplayMetrics().density);
+                    int target=Math.round(32*s.getResources().getDisplayMetrics().density);
                     int available=s.getHeight()-s.getPaddingTop()-s.getPaddingBottom();
                     if(available<=0)return;target=Math.min(target,available);
                     for(int i=0;i<l.getNumberOfLayers();i++){
                         int id=l.getId(i),old=l.getLayerHeight(i);
-                        if((id==android.R.id.background||id==android.R.id.progress||id==android.R.id.secondaryProgress)&&old>0&&target>old){
+                        if((id==android.R.id.background||id==android.R.id.progress||id==android.R.id.secondaryProgress)&&(old<=0||target>old)){
                             l.setLayerHeight(i,target);l.setLayerGravity(i,Gravity.CENTER_VERTICAL|Gravity.FILL_HORIZONTAL);
                         }
                     }
                     s.invalidate();
+                    if(!brightnessLogged){brightnessLogged=true;XposedBridge.log("A13Visual: Samsung brightness layers visited; target="+target+"px");}
                 }catch(Throwable t){XposedBridge.log("A13Visual: slider style skipped: "+t);}}
             };
-            for(String n:new String[]{"onLayout","updateSliderResources","setDualSeekBarResources"})XposedBridge.hookAllMethods(c,n,h);
+            for(String n:new String[]{"onLayout","updateSliderResources","setDualSeekBarResources","setDrawableRadius"})XposedBridge.hookAllMethods(c,n,h);
         }catch(Throwable t){XposedBridge.log("A13Visual: unsupported brightness class: "+t);}
     }
 }

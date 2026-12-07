@@ -4,6 +4,13 @@
     <meta-data android:name="xposeddescription" android:value="Newer One UI-inspired visual extras for the A13 DXG1 Android 14 port" />
     <meta-data android:name="xposedminversion" android:value="82" />
     <meta-data android:name="xposedscope" android:value="com.android.systemui" />
+    <activity android:name="dev.a13.pill.AodSettingsActivity" android:exported="true" android:label="A13 AOD" android:theme="@android:style/Theme.Material.NoActionBar">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity>
+    <activity android:name="dev.a13.pill.AodDisplayActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar" android:configChanges="orientation|screenSize" />
+    <service android:name="dev.a13.pill.AodDreamService" android:exported="true" android:label="A13 AOD Clock" android:permission="android.permission.BIND_DREAM_SERVICE">
+      <intent-filter><action android:name="android.service.dreams.DreamService" /></intent-filter>
+    </service>
     <receiver android:name="dev.a13.pill.ClockWidget" android:exported="false" android:label="Visual Extras Clock">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/clock_widget" />

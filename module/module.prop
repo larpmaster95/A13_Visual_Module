@@ -1,6 +1,6 @@
 id=a13_visual_extras
 name=A13 Visual Extras - One UI 7/8/9 inspired
-version=0.3-experimental
-versionCode=3
+version=0.6-experimental
+versionCode=6
 author=A13 ARM64 project
-description=One installable Magisk package for DXG1: AOD feature overlay, LSPosed battery pill with power saving, Now Bar recreation, rounded Quick Panel, and home clock widget. Requires compatible LSPosed separately for hooks.
+description=DXG1 Samsung SystemUI targeted battery, QS, brightness, passive media pill and clock widget. Independent LCD AOD clock and charging screensaver; native AOD disabled. Requires LSPosed.

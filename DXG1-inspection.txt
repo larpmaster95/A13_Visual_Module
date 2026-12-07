@@ -1,0 +1,25 @@
+DXG1 SystemUI APK static inspection
+3ad0dd3091ea6ad651bc2765614e99419006953c219d5ef5fe61c43de1c7e6b7  /mnt/data/SystemUI.apk
+Class / field / method targets extracted from DEX metadata:
+ Lcom/android/systemui/settings/brightness/BrightnessSliderView; extends Landroid/widget/FrameLayout;
+fields $r8$clinit:I
+fields mBrightnessDetailContainerView:Landroid/widget/RelativeLayout;, mBrightnessDetailView:Landroid/widget/ImageView;, mBrightnessTileLayoutView:Landroid/widget/LinearLayout;, mContext:Landroid/content/Context;, mDarkModelEasel:Lcom/android/systemui/qs/SecDarkModeEasel;, mDualSeekBarThreshold:I, mIsCollapsed:Z, mIsMirror:Z, mIsSliderWarning:Z, mIsTouchSlider:Z, mListener:Lcom/android/systemui/settings/brightness/BrightnessSliderController$$ExternalSyntheticLambda1;, mOnInterceptListener:Lcom/android/systemui/Gefingerpoken;, mOrientation:I, mResourcePicker:Lcom/android/systemui/qs/SecQSPanelResourcePicker;, mScale:F, mSlider:Lcom/android/systemui/settings/brightness/ToggleSeekBar;, mToggleDetailListener:Lcom/android/systemui/qs/bar/BrightnessBar;, mTouchDownDetailView:Z
+methods <init>, <init>, isTouched
+--
+ Lcom/android/systemui/qs/tileimpl/SecQSTileView; extends Lcom/android/systemui/qs/tileimpl/SecQSTileBaseView;
+fields 
+fields mIsBrightnessView:Z, mIsLargeView:Z, mIsNonBGTile:Z, mLabel:Landroid/widget/TextView;, mLabelContainer:Landroid/view/ViewGroup;, mMaxLabelLines:I, mResourcePicker:Lcom/android/systemui/qs/SecQSPanelResourcePicker;, mSecLabelColor:Landroid/content/res/ColorStateList;, mSecondLine:Landroid/widget/TextView;, mState:I
+methods <init>, <init>, <init>
+--
+ Lcom/android/systemui/statusbar/phone/KeyguardBottomAreaView; extends Landroid/widget/FrameLayout;
+fields CAMERA_LAUNCH_SOURCE_POWER_DOUBLE_TAP:Ljava/lang/String;, Companion:Lcom/android/systemui/statusbar/phone/KeyguardBottomAreaView$Companion;
+fields ambientIndicationArea:Landroid/view/View;, binder:Lcom/android/systemui/keyguard/ui/binder/KeyguardBottomAreaViewBinder;, binding:Lcom/android/systemui/keyguard/ui/binder/KeyguardBottomAreaViewBinder$Binding;, indicationArea$delegate:Lkotlin/Lazy;, leftView$delegate:Lkotlin/Lazy;, lockIconViewController:Lcom/android/keyguard/SecLockIconViewController;, pluginLockData:Lcom/android/systemui/pluginlock/PluginLockData;, rightView$delegate:Lkotlin/Lazy;
+methods <clinit>, <init>, <init>, <init>, <init>, <init>
+ Lcom/android/systemui/qs/tileimpl/SecQSTileBaseView; extends Lcom/android/systemui/plugins/qs/QSTileView;
+fields 
+fields isDetailViewAvailable:Z, isDeviceControlTile:Z, isMultiControlTile:Z, isTranslatorTile:Z, mAccessibilityClass:Ljava/lang/String;, mBg:Landroid/widget/ImageView;, mCircleColor:I, mCollapsedView:Z, mColorActive:I, mColorDisabled:I, mColorInactive:I, mDelegate:Lcom/android/systemui/animation/LaunchableViewDelegate;, mDetailViewList:Ljava/util/ArrayList;, mHandler:Lcom/android/systemui/qs/tileimpl/SecQSTileBaseView$H;, mIcon:Lcom/android/systemui/plugins/qs/QSIconView;, mIconFrame:Landroid/widget/FrameLayout;, mLastState:I, mLastStateDescription:Ljava/lang/CharSequence;, mLocInScreen:[I, mOrientation:I, mQSTileState:Lcom/android/systemui/plugins/qs/QSTile$State;, mRipple:Landroid/graphics/drawable/RippleDrawable;, mScreenLayout:I, mSemDisplayDeviceType:I, mStateDescriptionDeltas:Ljava/lang/CharSequence;, mStrokeWidthActive:F, mStrokeWidthInactive:F, mTileBackground:Landroid/graphics/drawable/Drawable;, mTileSpec:Ljava/lang/String;, mTileState:Z
+methods $r8$lambda$At0CU0hnXD3S0omAKRLn1Z_WouQ, <init>, <init>
+methods getCircleColor, getDetailY, getIcon, getIconWithBackground, getTileBackground, handleStateChanged, hasOverlappingRendering, init, init, newTileBackground, onConfigurationChanged, onInitializeAccessibilityEvent, onInitializeAccessibilityNodeInfo, onLayout, onPanelModeChanged, onStateChanged, setClickable, setPosition, setShouldBlockVisibilityChanges, toString, updateAccessibilityOrder, updateBackgroundColors, updateRippleSize
+Resource XML observations:
+keyguard_bottom_area.xml: root and nested FrameLayout use match_parent dimensions.
+sec_brightness_progress_drawable.xml: background and progress layers have no explicit layer heights; progress contains clip/shape.
