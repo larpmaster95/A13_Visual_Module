@@ -1,0 +1,32 @@
+name: Build A13 Visual Extras Magisk ZIP
+on:
+  workflow_dispatch:
+  push:
+    paths: ['app/**', 'module/**', 'tools/**', '*.gradle', '.github/workflows/build.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Check module installer and XML patcher
+        run: |
+          bash -n module/customize.sh
+          python3 tools/test_package.py
+      - name: Build hook and clock widget APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Package single Magisk module
+        run: python3 tools/package.py app/build/outputs/apk/debug/app-debug.apk dist/A13_Visual_Extras_v03.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: A13-Visual-Extras-Magisk
+          path: dist/A13_Visual_Extras_v03.zip
+          if-no-files-found: error
